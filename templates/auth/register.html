@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up | Optima{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh; z-index: 10; position: relative; padding: 2rem 0;">
+    <div class="glass-panel" style="width: 100%; max-width: 500px; padding: 3rem;">
+        <h2 style="margin-bottom: 2rem; text-align:center;">Join <span class="highlight">Optima</span></h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if error %}
+                <div style="color: #ef4444; margin-bottom: 1rem; font-size: 0.9rem;">
+                    {{ error }}
+                </div>
+            {% endif %}
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">I am a...</label>
+                <select name="role" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.5); color:white; outline:none;" required>
+                    <option value="jobseeker" {% if request.GET.role == 'jobseeker' %}selected{% endif %}>Job Seeker / Professional</option>
+                    <option value="student" {% if request.GET.role == 'student' %}selected{% endif %}>Student</option>
+                    <option value="employer" {% if request.GET.role == 'employer' %}selected{% endif %}>Employer / Recruiter</option>
+                </select>
+            </div>
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Username</label>
+                <input type="text" name="username" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color:white; outline:none;" required>
+            </div>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Email</label>
+                <input type="email" name="email" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color:white; outline:none;" required>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Password</label>
+                <input type="password" name="password" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color:white; outline:none;" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; text-align:center;">Create Account</button>
+        </form>
+
+        <p style="text-align:center; margin-top: 1.5rem; color: var(--text-secondary);">
+            Already have an account? <a href="/login/" style="color:var(--primary-color);">Log in</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

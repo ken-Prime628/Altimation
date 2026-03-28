@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}{{ opportunity.title }} | Optima{% endblock %}
+
+{% block content %}
+<div style="min-height:100vh; padding: calc(var(--nav-height) + 3rem) 10% 4rem; z-index:10; position:relative;">
+    <div style="max-width:800px; margin:0 auto;">
+        
+        <!-- Header Card -->
+        <div class="glass-panel" style="padding:2.5rem; margin-bottom:2rem;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:1.5rem;">
+                <div>
+                    <span style="background:rgba(59,130,246,0.2); color:var(--primary-color); padding:0.3rem 0.8rem; border-radius:8px; font-size:0.85rem; font-weight:600;">
+                        {{ opportunity.get_opportunity_type_display }}
+                    </span>
+                    <h1 style="font-size:2.2rem; margin-top:0.8rem; margin-bottom:0.5rem;">{{ opportunity.title }}</h1>
+                    <p style="color:var(--text-secondary);">
+                        {{ opportunity.employer.employer_profile.company_name|default:opportunity.employer.username }}
+                        &bull; {{ opportunity.location }}
+                    </p>
+                    <div style="margin-top:1rem; display:flex; flex-wrap:wrap; gap:0.5rem;">
+                        {% for tag in tags %}
+                            <span class="pill">#{{ tag.strip }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+                <div style="text-align:right; flex-shrink:0;">
+                    <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:0.5rem;">Posted {{ opportunity.created_at|date:"M d, Y" }}</p>
+                    {% if already_applied %}
+                        <span style="background:rgba(34,197,94,0.15); color:#22c55e; padding:0.7rem 1.5rem; border-radius:30px; font-weight:600; display:inline-block;">✓ Applied</span>
+                    {% elif user.is_authenticated %}
+                        <button onclick="document.getElementById('apply-form').scrollIntoView({behavior:'smooth'})" class="btn btn-primary">Apply Now</button>
+                    {% else %}
+                        <a href="/register/" class="btn btn-primary">Sign Up to Apply</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="glass-panel" style="padding:2.5rem; margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem; color:var(--text-secondary); text-transform:uppercase; font-size:0.85rem; letter-spacing:0.1em;">About This Opportunity</h3>
+            <p style="line-height:1.8; white-space:pre-wrap;">{{ opportunity.description }}</p>
+        </div>
+
+        <!-- Requirements -->
+        {% if opportunity.requirements %}
+        <div class="glass-panel" style="padding:2.5rem; margin-bottom:2rem;">
+            <h3 style="margin-bottom:1rem; color:var(--text-secondary); text-transform:uppercase; font-size:0.85rem; letter-spacing:0.1em;">Requirements</h3>
+            <p style="line-height:1.8; white-space:pre-wrap;">{{ opportunity.requirements }}</p>
+        </div>
+        {% endif %}
+
+        <!-- Apply Form -->
+        {% if user.is_authenticated and not already_applied and user != opportunity.employer %}
+        <div class="glass-panel" id="apply-form" style="padding:2.5rem;">
+            <h3 style="margin-bottom:0.5rem;">Apply for This Role</h3>
+            <p style="color:var(--text-secondary); margin-bottom:2rem;">Write a short note about why you're a great fit.</p>
+            <form method="post">
+                {% csrf_token %}
+                {% if apply_error %}
+                    <div style="color:#ef4444; margin-bottom:1rem;">{{ apply_error }}</div>
+                {% endif %}
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Cover Note <span style="font-size:0.85rem;">(optional)</span></label>
+                    <textarea name="cover_letter" rows="5" placeholder="Briefly describe your background and why you're excited about this opportunity..."
+                        style="width:100%; padding:1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem; resize:vertical;"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="padding:1rem 2.5rem; font-size:1rem;">Submit Application</button>
+            </form>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

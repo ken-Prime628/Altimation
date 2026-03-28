@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard | Optima{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <div class="sidebar">
+        <h3 style="margin-bottom: 2rem; color: white;">My <span class="highlight">Portal</span></h3>
+        <a href="/dashboard/" class="active">Discover Opportunities</a>
+        <a href="/dashboard/applications/">My Applications</a>
+        <a href="/dashboard/saved/">Saved Roles</a>
+        <a href="/dashboard/profile/">My Profile</a>
+    </div>
+    
+    <div class="main-content">
+        <div class="glass-panel" style="padding: 2rem; margin-bottom: 2rem;">
+            <h2>Hello, <span style="color:var(--primary-color);">{{ user.username }}</span></h2>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Explore top matches curated just for you based on your skills.</p>
+
+            <form action="/search/" method="get" class="search-mockup" style="display:flex; justify-content:center; align-items:center;">
+                <input type="text" name="q" placeholder="Search internships, remote jobs, scholarships..." required style="margin:0; width:80%;">
+                <button type="submit" class="btn btn-primary" style="margin-left:-40px;">Search</button>
+            </form>
+        </div>
+
+        <h3 style="margin-bottom: 1.5rem;">Recommended Opportunities</h3>
+        <div class="stats-grid" style="grid-template-columns: repeat(2, 1fr); gap: 1.5rem;">
+            {% if opportunities %}
+                {% for opp in opportunities %}
+                <div class="glass" style="padding: 1.5rem; display:flex; flex-direction:column; justify-content:space-between; text-align:left;">
+                    <div>
+                        <div style="display:flex; justify-content:space-between;">
+                            <div>
+                                <h4 style="font-size:1.3rem; margin-bottom:0.25rem;">{{ opp.title }}</h4>
+                                <span style="color:var(--text-secondary); font-size:0.9rem;">
+                                    {{ opp.employer.employer_profile.company_name|default:opp.employer.username }}
+                                </span>
+                            </div>
+                            <span style="background:rgba(249, 115, 22, 0.2); color:var(--accent-color); padding: 0.2rem 0.6rem; border-radius:12px; font-size: 0.8rem; font-weight:600; height: max-content;">
+                                {{ opp.get_opportunity_type_display }}
+                            </span>
+                        </div>
+                        <p style="color:var(--text-secondary); margin-top: 1rem; font-size:0.95rem; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden;">
+                            {{ opp.description }}
+                        </p>
+                        <div style="margin-top:1rem;">
+                            <!-- dummy tags -->
+                            {% for tag in opp.tags_list %}
+                                <span class="pill" style="margin-right:0.5rem; display:inline-block;">#{{ tag.strip }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 1.5rem; display:flex; gap: 0.5rem;">
+                        <a href="/opportunity/{{ opp.pk }}/" class="btn btn-primary" style="flex: 1; padding: 0.5rem; text-align:center;">Apply Now</a>
+                        <button class="btn btn-outline" style="padding: 0.5rem 1rem;">Save</button>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <p style="grid-column: span 2; color:var(--text-secondary);">No opportunities found. Check back later.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

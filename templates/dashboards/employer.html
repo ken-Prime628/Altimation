@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Employer Dashboard | Optima{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <div class="sidebar">
+        <h3 style="margin-bottom: 2rem; color: white;">Employer <span class="highlight">Portal</span></h3>
+        <a href="/dashboard/" class="active">Overview</a>
+        <a href="/dashboard/post-job/">Post Opportunity</a>
+        <a href="/dashboard/applications/">Manage Applications</a>
+        <a href="/dashboard/profile/">Company Profile</a>
+    </div>
+    
+    <div class="main-content">
+        <div class="glass-panel" style="padding: 2rem;">
+            <h2>Welcome back, <span style="color:var(--accent-color);">{{ user.username }}</span></h2>
+            <p style="color: var(--text-secondary); margin-top: 0.5rem;">Here is a snapshot of your posted opportunities.</p>
+            
+            <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 2rem;">
+                <div class="glass" style="padding: 1.5rem; text-align:center;">
+                    <h3 style="font-size:2rem; color:var(--primary-color);">{{ stats.active_jobs }}</h3>
+                    <p>Active Posts</p>
+                </div>
+                <div class="glass" style="padding: 1.5rem; text-align:center;">
+                    <h3 style="font-size:2rem; color:var(--secondary-color);">{{ stats.total_applications }}</h3>
+                    <p>Total Applications</p>
+                </div>
+                <div class="glass" style="padding: 1.5rem; text-align:center;">
+                    <h3 style="font-size:2rem; color:var(--accent-color);">0</h3>
+                    <p>Unread Messages</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 3rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3>Your Recent Posts</h3>
+                    <a href="/dashboard/post-job/" class="btn btn-primary" style="padding:0.5rem 1rem;">+ New Post</a>
+                </div>
+                
+                <div style="margin-top: 1.5rem;">
+                    {% if opportunities %}
+                        {% for opp in opportunities %}
+                        <div class="glass" style="padding: 1.5rem; margin-bottom: 1rem; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <h4 style="font-size:1.2rem; color:white;">{{ opp.title }}</h4>
+                                <p style="color:var(--text-secondary); font-size:0.9rem;">{{ opp.get_opportunity_type_display }} &bull; {{ opp.location }}</p>
+                            </div>
+                            <div>
+                                <span class="highlight" style="font-weight:600;">{{ opp.applications.count }} Applicants</span>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <p style="color:var(--text-secondary);">You haven't posted any opportunities yet.</p>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

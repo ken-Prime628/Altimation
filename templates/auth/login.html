@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Log In | Optima{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: center; align-items: center; min-height: 80vh; z-index: 10; position: relative;">
+    <div class="glass-panel" style="width: 100%; max-width: 400px; padding: 3rem;">
+        <h2 style="margin-bottom: 2rem; text-align:center;">Welcome <span class="highlight">Back</span></h2>
+        
+        <form method="post">
+            {% csrf_token %}
+            
+            {% if form.errors %}
+                <div style="color: #ef4444; margin-bottom: 1rem; font-size: 0.9rem;">
+                    Invalid username or password.
+                </div>
+            {% endif %}
+
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Username</label>
+                <input type="text" name="username" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color:white; outline:none;" required>
+            </div>
+            
+            <div style="margin-bottom: 2rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Password</label>
+                <input type="password" name="password" style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--glass-border); background: rgba(255,255,255,0.05); color:white; outline:none;" required>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; text-align:center;">Log In</button>
+        </form>
+        
+        <p style="text-align:center; margin-top: 1.5rem; color: var(--text-secondary);">
+            Don't have an account? <a href="/register/" style="color:var(--primary-color);">Sign up</a>
+        </p>
+    </div>
+</div>
+{% endblock %}

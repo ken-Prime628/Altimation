@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Saved Roles | Optima{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <div class="sidebar">
+        <h3 style="margin-bottom:2rem;">My <span class="highlight">Portal</span></h3>
+        <a href="/dashboard/">Discover Opportunities</a>
+        <a href="/dashboard/applications/">My Applications</a>
+        <a href="/dashboard/saved/" class="active">Saved Roles</a>
+        <a href="/dashboard/profile/">My Profile</a>
+    </div>
+
+    <div class="main-content">
+        <h2 style="margin-bottom:2rem;">Saved <span class="highlight">Roles</span></h2>
+        <div class="glass-panel" style="padding:3rem; text-align:center;">
+            <p style="font-size:3rem; margin-bottom:1rem;">🔖</p>
+            <h3 style="margin-bottom:0.5rem;">No saved roles yet</h3>
+            <p style="color:var(--text-secondary); margin-bottom:2rem;">Browse opportunities and click <strong>Save</strong> to bookmark roles you're interested in.</p>
+            <a href="/search/" class="btn btn-primary">Explore Opportunities</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

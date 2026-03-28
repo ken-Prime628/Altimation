@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% block title %}Post an Opportunity | Optima{% endblock %}
+
+{% block content %}
+<div style="display:flex; justify-content:center; align-items:flex-start; min-height:80vh; z-index:10; position:relative; padding:4rem 1rem;">
+    <div class="glass-panel" style="width:100%; max-width:680px; padding:3rem;">
+        <h2 style="margin-bottom:0.5rem;">Post an <span class="highlight">Opportunity</span></h2>
+        <p style="color:var(--text-secondary); margin-bottom:2.5rem;">Fill in the details below to reach thousands of qualified candidates.</p>
+
+        <form method="post">
+            {% csrf_token %}
+            {% if error %}
+                <div style="color:#ef4444; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.3); padding:1rem; border-radius:8px; margin-bottom:1.5rem;">{{ error }}</div>
+            {% endif %}
+            {% if success %}
+                <div style="color:#22c55e; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); padding:1rem; border-radius:8px; margin-bottom:1.5rem;">{{ success }}</div>
+            {% endif %}
+
+            <!-- Title -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Job Title *</label>
+                <input type="text" name="title" placeholder="e.g. Senior Frontend Engineer" value="{{ form_data.title|default:'' }}"
+                    style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;" required>
+            </div>
+
+            <!-- Type + Location row -->
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                <div>
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Opportunity Type *</label>
+                    <select name="opportunity_type" style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(0,0,0,0.5); color:white; outline:none; font-size:1rem;" required>
+                        <option value="job" {% if form_data.opportunity_type == 'job' %}selected{% endif %}>Full-Time Job</option>
+                        <option value="internship" {% if form_data.opportunity_type == 'internship' %}selected{% endif %}>Internship</option>
+                        <option value="scholarship" {% if form_data.opportunity_type == 'scholarship' %}selected{% endif %}>Scholarship</option>
+                        <option value="freelance" {% if form_data.opportunity_type == 'freelance' %}selected{% endif %}>Freelance / Gig</option>
+                    </select>
+                </div>
+                <div>
+                    <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Location *</label>
+                    <input type="text" name="location" placeholder="e.g. Remote, New York NY" value="{{ form_data.location|default:'' }}"
+                        style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;" required>
+                </div>
+            </div>
+
+            <!-- Description -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Description *</label>
+                <textarea name="description" rows="5" placeholder="Describe the role, company, and what the candidate will work on..."
+                    style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem; resize:vertical;" required>{{ form_data.description|default:'' }}</textarea>
+            </div>
+
+            <!-- Requirements -->
+            <div style="margin-bottom:1.5rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Requirements</label>
+                <textarea name="requirements" rows="3" placeholder="Skills, experience level, qualifications..."
+                    style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem; resize:vertical;">{{ form_data.requirements|default:'' }}</textarea>
+            </div>
+
+            <!-- Tags -->
+            <div style="margin-bottom:2rem;">
+                <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Tags <span style="font-size:0.85rem;">(comma-separated)</span></label>
+                <input type="text" name="tags" placeholder="e.g. React,Python,Remote,Engineering" value="{{ form_data.tags|default:'' }}"
+                    style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+            </div>
+
+            <div style="display:flex; gap:1rem;">
+                <button type="submit" class="btn btn-primary" style="flex:1; padding:1rem; font-size:1rem;">Publish Opportunity</button>
+                <a href="/dashboard/" class="btn btn-outline" style="padding:1rem 1.5rem; font-size:1rem;">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,112 @@
+{% extends 'base.html' %}
+{% block title %}My Profile | Optima{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <div class="sidebar">
+        {% if user.role == 'employer' %}
+            <h3 style="margin-bottom:2rem;">Employer <span class="highlight">Portal</span></h3>
+            <a href="/dashboard/">Overview</a>
+            <a href="/dashboard/post-job/">Post Opportunity</a>
+            <a href="/dashboard/applications/">Manage Applications</a>
+            <a href="/dashboard/profile/" class="active">Company Profile</a>
+        {% else %}
+            <h3 style="margin-bottom:2rem;">My <span class="highlight">Portal</span></h3>
+            <a href="/dashboard/">Discover Opportunities</a>
+            <a href="/dashboard/applications/">My Applications</a>
+            <a href="/dashboard/saved/">Saved Roles</a>
+            <a href="/dashboard/profile/" class="active">My Profile</a>
+        {% endif %}
+    </div>
+
+    <div class="main-content">
+        <div class="glass-panel" style="max-width:700px; padding:2.5rem;">
+            <h2 style="margin-bottom:0.5rem;">
+                {% if user.role == 'employer' %}Company{% else %}My{% endif %}
+                <span class="highlight">Profile</span>
+            </h2>
+            <p style="color:var(--text-secondary); margin-bottom:2.5rem;">Keep your profile up to date to get the best matches.</p>
+
+            {% if success %}
+                <div style="color:#22c55e; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); padding:1rem; border-radius:8px; margin-bottom:1.5rem;">Profile saved successfully!</div>
+            {% endif %}
+
+            <form method="post">
+                {% csrf_token %}
+
+                <!-- Common: name + email -->
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                    <div>
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Username</label>
+                        <input type="text" value="{{ user.username }}" readonly
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.03); color:var(--text-secondary); font-size:1rem; cursor:not-allowed;">
+                    </div>
+                    <div>
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Email</label>
+                        <input type="email" name="email" value="{{ user.email }}"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                    </div>
+                </div>
+
+                {% if user.role == 'employer' %}
+                    <div style="margin-bottom:1.5rem;">
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Company Name</label>
+                        <input type="text" name="company_name" value="{{ profile.company_name|default:'' }}"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                    </div>
+                    <div style="margin-bottom:1.5rem;">
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Company Website</label>
+                        <input type="url" name="company_website" placeholder="https://yourcompany.com" value="{{ profile.company_website|default:'' }}"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                    </div>
+                    <div style="margin-bottom:2rem;">
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Company Description</label>
+                        <textarea name="description" rows="4"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem; resize:vertical;">{{ profile.description|default:'' }}</textarea>
+                    </div>
+
+                {% elif user.role == 'student' %}
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">University</label>
+                            <input type="text" name="university" placeholder="e.g. MIT" value="{{ profile.university|default:'' }}"
+                                style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Major</label>
+                            <input type="text" name="major" placeholder="e.g. Computer Science" value="{{ profile.major|default:'' }}"
+                                style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                        </div>
+                    </div>
+                    <div style="margin-bottom:2rem;">
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Skills <span style="font-size:0.85rem;">(comma-separated)</span></label>
+                        <input type="text" name="skills" placeholder="e.g. Python, React, Machine Learning" value="{{ profile.skills|default:'' }}"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                    </div>
+
+                {% else %}
+                    <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; margin-bottom:1.5rem;">
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Current Title</label>
+                            <input type="text" name="current_title" placeholder="e.g. Full-Stack Developer" value="{{ profile.current_title|default:'' }}"
+                                style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                        </div>
+                        <div>
+                            <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Years of Experience</label>
+                            <input type="number" name="experience_years" min="0" max="40" value="{{ profile.experience_years|default:'0' }}"
+                                style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                        </div>
+                    </div>
+                    <div style="margin-bottom:2rem;">
+                        <label style="display:block; margin-bottom:0.5rem; color:var(--text-secondary);">Skills <span style="font-size:0.85rem;">(comma-separated)</span></label>
+                        <input type="text" name="skills" placeholder="e.g. React, Node.js, PostgreSQL" value="{{ profile.skills|default:'' }}"
+                            style="width:100%; padding:0.9rem 1rem; border-radius:10px; border:1px solid var(--glass-border); background:rgba(255,255,255,0.05); color:white; outline:none; font-size:1rem;">
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary" style="padding:1rem 2.5rem; font-size:1rem;">Save Profile</button>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

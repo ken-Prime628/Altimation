@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% block title %}Applications | Optima{% endblock %}
+
+{% block content %}
+<div class="dashboard-layout">
+    <div class="sidebar">
+        {% if user.role == 'employer' %}
+            <h3 style="margin-bottom:2rem;">Employer <span class="highlight">Portal</span></h3>
+            <a href="/dashboard/">Overview</a>
+            <a href="/dashboard/post-job/">Post Opportunity</a>
+            <a href="/dashboard/applications/" class="active">Manage Applications</a>
+            <a href="/dashboard/profile/">Company Profile</a>
+        {% else %}
+            <h3 style="margin-bottom:2rem;">My <span class="highlight">Portal</span></h3>
+            <a href="/dashboard/">Discover Opportunities</a>
+            <a href="/dashboard/applications/" class="active">My Applications</a>
+            <a href="/dashboard/saved/">Saved Roles</a>
+            <a href="/dashboard/profile/">My Profile</a>
+        {% endif %}
+    </div>
+
+    <div class="main-content">
+        {% if user.role == 'employer' %}
+            <h2 style="margin-bottom:2rem;">Incoming <span class="highlight">Applications</span></h2>
+            {% for opp in opportunities %}
+                <div class="glass-panel" style="margin-bottom:2rem; padding:1.5rem;">
+                    <h3 style="margin-bottom:1rem;">{{ opp.title }} <span style="font-size:0.9rem; color:var(--text-secondary);">&bull; {{ opp.applications.count }} applicant(s)</span></h3>
+                    {% for app in opp.applications.all %}
+                    <div class="glass" style="padding:1.2rem; margin-bottom:0.8rem; display:flex; justify-content:space-between; align-items:center;">
+                        <div>
+                            <strong>{{ app.applicant.username }}</strong>
+                            <span style="color:var(--text-secondary); margin-left:0.5rem;">{{ app.applicant.email }}</span>
+                            {% if app.cover_letter %}
+                            <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.4rem; max-width:500px;">{{ app.cover_letter|truncatechars:120 }}</p>
+                            {% endif %}
+                        </div>
+                        <div style="display:flex; gap:0.5rem; align-items:center; flex-shrink:0;">
+                            <span style="padding:0.3rem 0.7rem; border-radius:20px; font-size:0.8rem; font-weight:600;
+                                {% if app.status == 'accepted' %}background:rgba(34,197,94,0.2); color:#22c55e;
+                                {% elif app.status == 'rejected' %}background:rgba(239,68,68,0.2); color:#ef4444;
+                                {% elif app.status == 'reviewed' %}background:rgba(59,130,246,0.2); color:var(--primary-color);
+                                {% else %}background:rgba(255,255,255,0.1); color:var(--text-secondary);{% endif %}">
+                                {{ app.get_status_display }}
+                            </span>
+                        </div>
+                    </div>
+                    {% empty %}
+                    <p style="color:var(--text-secondary);">No applications yet for this opportunity.</p>
+                    {% endfor %}
+                </div>
+            {% empty %}
+                <div class="glass-panel" style="padding:3rem; text-align:center;">
+                    <p style="color:var(--text-secondary); font-size:1.1rem;">You haven't posted any opportunities yet.</p>
+                    <a href="/dashboard/post-job/" class="btn btn-primary" style="margin-top:1.5rem;">Post Your First Opportunity</a>
+                </div>
+            {% endfor %}
+
+        {% else %}
+            <h2 style="margin-bottom:2rem;">My <span class="highlight">Applications</span></h2>
+            {% if applications %}
+                {% for app in applications %}
+                <div class="glass" style="padding:1.5rem; margin-bottom:1rem; display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <h4>{{ app.opportunity.title }}</h4>
+                        <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.3rem;">
+                            {{ app.opportunity.employer.employer_profile.company_name|default:app.opportunity.employer.username }}
+                            &bull; {{ app.opportunity.location }}
+                        </p>
+                        <p style="color:var(--text-secondary); font-size:0.85rem; margin-top:0.3rem;">Applied {{ app.applied_at|date:"M d, Y" }}</p>
+                    </div>
+                    <span style="padding:0.4rem 1rem; border-radius:20px; font-size:0.85rem; font-weight:600; flex-shrink:0;
+                        {% if app.status == 'accepted' %}background:rgba(34,197,94,0.2); color:#22c55e;
+                        {% elif app.status == 'rejected' %}background:rgba(239,68,68,0.2); color:#ef4444;
+                        {% elif app.status == 'reviewed' %}background:rgba(59,130,246,0.2); color:var(--primary-color);
+                        {% else %}background:rgba(255,255,255,0.1); color:var(--text-secondary);{% endif %}">
+                        {{ app.get_status_display }}
+                    </span>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="glass-panel" style="padding:3rem; text-align:center;">
+                    <p style="color:var(--text-secondary); font-size:1.1rem;">You haven't applied to anything yet.</p>
+                    <a href="/search/" class="btn btn-primary" style="margin-top:1.5rem;">Explore Opportunities</a>
+                </div>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity Finder | Connect, Grow, Succeed</title>
+    <meta name="description" content="A powerful platform connecting employers, job seekers, and students globally.">
+    
+    <!-- Google Fonts for Modern Typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@300;500;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar glass">
+        <div class="logo">Optima</div>
+        <div class="nav-links">
+            <a href="#discover">Discover</a>
+            <a href="#network">Network</a>
+            <a href="#about">About</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="/login/" class="btn btn-outline">Log In</a>
+            <a href="/register/" class="btn btn-primary">Sign Up</a>
+        </div>
+    </nav>
+
+    <!-- Scroll-driven Background Video -->
+    <div class="video-container">
+        <!-- We preload="auto" to ensure we can scrub easily -->
+        <video id="bg-video" src="{% static 'vid 1.mp4' %}" muted playsinline></video>
+        <div class="video-overlay"></div>
+    </div>
+
+    <!-- Cinematic Scroll Sections -->
+    <main class="scroll-sections">
+        
+        <!-- Hero: Glowing Digital Globe -->
+        <section class="cinematic-section" id="hero">
+            <div class="content fade-in-up">
+                <h1 class="glow-text">Find Your <span class="highlight">Future</span></h1>
+                <p class="subtitle">A global network of opportunities for students, talent, and employers.</p>
+                <div class="cta-group">
+                    <a href="/register/?role=student" class="btn btn-primary">I'm a Student</a>
+                    <a href="/register/?role=employer" class="btn btn-secondary glass">Post an Opportunity</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 2: Futuristic City (Real-world) -->
+        <section class="cinematic-section" id="discover">
+            <div class="content fade-in-up right-align">
+                <h2>Real-World <span class="highlight">Impact</span></h2>
+                <p>Unlock pathways in the world's most innovative cities. Seamlessly transition from learning to leading.</p>
+                
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <h3>10k+</h3>
+                        <p>Global Opportunities</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <h3>Top 5%</h3>
+                        <p>Employers</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 3: Clean Workspace (Discovery) -->
+        <section class="cinematic-section center-align">
+            <div class="content glass-panel fade-in-up">
+                <h2>Intelligent <span class="highlight">Discovery</span></h2>
+                <p>Our smart matching engine instantly pairs your unique skills and ambitions with the perfect role.</p>
+                <div class="search-mockup">
+                    <input type="text" placeholder="Search internships, remote jobs, scholarships..." readonly>
+                    <button class="btn btn-primary">Search</button>
+                    <div class="pills">
+                        <span class="pill">#Remote</span>
+                        <span class="pill">#Engineering</span>
+                        <span class="pill">#Design</span>
+                        <span class="pill">#Scholarships</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 4: Global Network Visualization -->
+        <section class="cinematic-section" id="network">
+            <div class="content fade-in-up">
+                <h2>Unparalleled <span class="highlight">Connections</span></h2>
+                <p>Step into a bustling ecosystem where talent meets opportunity at the speed of light.</p>
+                <div class="cards-carousel">
+                    <!-- Glass cards representing profiles -->
+                    <div class="profile-card glass">
+                        <div class="avatar bg-blue"></div>
+                        <div>
+                            <h4>Sarah Jenks</h4>
+                            <span>Software Engineer</span>
+                        </div>
+                    </div>
+                    <div class="profile-card glass">
+                        <div class="avatar bg-orange"></div>
+                        <div>
+                            <h4>TechFlow Inc.</h4>
+                            <span>Hiring 20+ roles</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Scene 5: Mobile Experience -->
+        <section class="cinematic-section right-align" id="mobile">
+            <div class="content fade-in-up">
+                <h2>Cross-Platform <span class="highlight">Accessibility</span></h2>
+                <p>Take your growth on the go. Seamlessly apply, connect, and thrive from any device, anywhere in the world.</p>
+                <a href="#success" class="btn btn-outline">Explore Mobile App</a>
+            </div>
+        </section>
+
+        <!-- Scene 6: Success Scene -->
+        <section class="cinematic-section center-align" id="success">
+            <div class="content fade-in-up">
+                <h1 class="glow-text">Ready to <span class="highlight">Succeed?</span></h1>
+                <p class="subtitle">Join thousands discovering their path everyday.</p>
+                <div class="cta-wrapper">
+                    <a href="/register/" class="btn btn-primary large-btn">Start Your Journey</a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Custom JS for formatting & Scroll -->
+    <script src="{% static 'js/scroll-video.js' %}"></script>
+</body>
+</html>

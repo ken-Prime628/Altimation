@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% block title %}Search | Optima{% endblock %}
+
+{% block content %}
+<div style="min-height: 100vh; padding-top: calc(var(--nav-height) + 2rem); z-index: 10; position: relative; padding-bottom: 4rem;">
+    <div style="max-width: 1000px; margin: 0 auto; text-align:center;">
+        <h2 style="font-size:2.5rem; margin-bottom:1rem;">Discover <span class="highlight">Possibilities</span></h2>
+        
+        <form action="/search/" method="get" class="search-mockup" style="display:flex; justify-content:center; align-items:center;">
+            <input type="text" name="q" placeholder="Enter roles, skills, or companies..." value="{{ query }}" required style="width:70%;">
+            <button type="submit" class="btn btn-primary" style="margin-left:-40px;">Find</button>
+        </form>
+
+        <div class="pills" style="margin-top: 2rem; justify-content:center;">
+            <a href="/search/?q=remote" class="pill" style="text-decoration:none;">#Remote</a>
+            <a href="/search/?q=engineer" class="pill" style="text-decoration:none;">#Engineering</a>
+            <a href="/search/?q=design" class="pill" style="text-decoration:none;">#Design</a>
+            <a href="/search/?q=scholarship" class="pill" style="text-decoration:none;">#Scholarships</a>
+        </div>
+
+        <h3 style="margin: 3rem 0 1rem; text-align:left;">Results for "{{ query|default:"All Opportunities" }}"</h3>
+        
+        <div style="display:flex; flex-direction:column; gap: 1rem;">
+            {% if results %}
+                {% for opp in results %}
+                <div class="glass" style="padding: 1.5rem; display:flex; align-items:center; justify-content:space-between; text-align:left;">
+                    <div style="flex:1;">
+                        <div style="display:flex; align-items:center; gap:1rem; margin-bottom:0.5rem;">
+                            <h4 style="font-size:1.3rem;">{{ opp.title }}</h4>
+                            <span style="background:rgba(59, 130, 246, 0.2); color:var(--primary-color); padding: 0.2rem 0.6rem; border-radius:8px; font-size: 0.8rem; font-weight:600;">
+                                {{ opp.get_opportunity_type_display }}
+                            </span>
+                        </div>
+                        <p style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:0.8rem;">
+                            {{ opp.employer.employer_profile.company_name|default:opp.employer.username }} &bull; {{ opp.location }}
+                        </p>
+                        <div>
+                            {% for tag in opp.tags_list %}
+                                <span class="pill" style="margin-right:0.5rem; display:inline-block; font-size:0.75rem;">{{ tag.strip }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div style="display:flex; flex-direction:column; gap:0.5rem; text-align:right;">
+                        <span style="color:var(--text-secondary); font-size:0.85rem;">Posted {{ opp.created_at|date:"M d" }}</span>
+                        <a href="/opportunity/{{ opp.pk }}/" class="btn btn-outline" style="padding: 0.4rem 1rem; width:100%; text-align:center; display:block;">View Details</a>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="glass" style="padding:4rem; text-align:center;">
+                    <p style="color:var(--text-secondary); font-size:1.1rem;">No opportunities matched your search. Try different keywords.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
